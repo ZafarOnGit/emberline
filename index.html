@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Emberline</title>
+<meta name="claude:search" content="Emberline, a VR line-swinging adventure game for Meta Quest that runs in the browser. You swing between stone pillars above a sea of clouds with a line in each hand, relight six lamps, burn off shadow creatures and climb a spire. Painted, golden-hour look. It also plays with mouse and keyboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23261222'/%3E%3Cpath d='M16 4c2 6 8 8 8 15a8 8 0 0 1-16 0c0-4 3-5 4-9 2 1 3 3 3 5 2-3 2-7 1-11z' fill='%23f2a53c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Fondamento;src:url(assets/fondamento.woff2)}@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/alegreya-500.woff2)}@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(assets/alegreya-800.woff2)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#2a4a5c;color:#fff4dc;font:500 18px/1.45 "Alegreya Sans",system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(80deg,rgba(38,18,34,.80),rgba(38,18,34,.38) 42%,transparent 66%)}
+h1{font:400 clamp(60px,11vw,136px)/.95 Fondamento,Georgia,serif;margin:0 0 .12em;color:#ffe2a4;text-wrap:balance}
+p{margin:0 0 18px;max-width:34em;text-wrap:pretty}#go p.lead{font-size:clamp(18px,2vw,22px)}
+button{font:800 21px/1 "Alegreya Sans",system-ui,sans-serif;min-height:60px;padding:0 30px;border:0;border-radius:3px 9px 4px 8px;background:#d13a2c;color:#fff4dc;cursor:pointer;margin:0 10px 10px 0;transition:background .15s,transform .15s}button:hover{background:#ea5138;transform:translateY(-1px)}button:active{transform:none}button:focus-visible{outline:3px solid #ffe2a4;outline-offset:3px}
+button.second{background:#f6e3c0;color:#2b1a26}button.second:hover{background:#fff1d6}
+[hidden]{display:none!important}#novr{color:#ffe9c4}#err{color:#ffc7b0;min-height:1.4em;margin:4px 0 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;margin:14px 0 0;max-width:38em;font-size:16px}dt{font-weight:800;color:#ffe2a4}dd{margin:0}
+#track{width:min(420px,80vw);height:8px;background:rgba(255,244,220,.25);overflow:hidden;border-radius:4px}#bar{height:100%;background:#f2a53c;transform-origin:0 50%;transform:scaleX(0)}
+body.playing main{display:none}#hud{position:fixed;left:24px;bottom:20px;font-weight:800;text-shadow:0 1px 4px #200;white-space:pre}#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff4dc;box-shadow:0 0 0 2px rgba(40,20,30,.6)}body:not(.playing) #cross,body:not(.playing) #hud{display:none}
+@media(max-height:640px){dl{display:none}h1{font-size:64px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head>
+<body>
+<canvas id="view"></canvas>
+<main>
+  <h1>Emberline</h1>
+  <div id="load"><p id="msg" role="status">Loading the ring</p><div id="track"><div id="bar"></div></div></div>
+  <div id="go" hidden>
+    <p class="lead">Swing round a ring of stone above the clouds, a line in each hand, and relight six lamps before you climb for the seventh.</p>
+    <button id="vr" hidden>Enter VR</button><button id="desk">Play on this screen</button>
+    <p id="novr" hidden>For VR, open this game in your headset's browser.</p><p id="err" role="alert"></p>
+    <dl><dt>Trigger</dt><dd>throw a line, hold to swing, let go to fly</dd><dt>Pull back</dt><dd>yank yourself along the line</dd><dt>Grip</dt><dd>reel in, cup an ember to throw, or grab rock and climb</dd><dt>Mouse</dt><dd>left and right buttons are your two lines, E throws, Shift reels, WASD and Space move</dd></dl>
+  </div>
+</main>
+<div id="cross"></div><div id="hud"></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
